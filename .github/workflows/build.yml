@@ -15,8 +15,9 @@ jobs:
       - name: Descompactar ZIP mantendo as pastas
         run: unzip -o baratas-mod-2.0.0-fabric-1.20.1.zip -d mod_build
 
-      - name: Trocar Maven Central pelo mirror da Google (evita erro 429)
+      - name: Corrigir import em JumpingCockroachEntity.java e configurar mirror
         run: |
+          sed -i '/LeapAtTargetGoal/d' mod_build/src/main/java/com/baratas/entity/JumpingCockroachEntity.java
           sed -i "s|mavenCentral()|maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }|g" mod_build/settings.gradle mod_build/build.gradle
 
       - name: Setup Java 17
