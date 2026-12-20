@@ -1,0 +1,43 @@
+name: Build Baratas Mod (Fabric 1.20.1)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Descompactar ZIP mantendo as pastas
+        run: unzip -o baratas-mod-2.0.0-fabric-1.20.1.zip -d mod_build
+
+      - name: Trocar Maven Central pelo mirror da Google (evita erro 429)
+        run: |
+          sed -i "s|mavenCentral()|maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }|g" mod_build/settings.gradle mod_build/build.gradle
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Build Mod JAR
+        working-directory: mod_build
+        run: gradle build --no-daemon
+
+      - name: Upload Compiled Mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: baratas-mod-1.20.1
+          path: |
+            mod_build/build/libs/*.jar
+            !mod_build/build/libs/*-sources.jar
