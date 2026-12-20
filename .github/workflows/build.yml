@@ -15,6 +15,10 @@ jobs:
       - name: Descompactar ZIP mantendo as pastas
         run: unzip -o baratas-mod-4.0.0-fabric-1.20.1.zip -d mod_build
 
+      - name: Corrigir OverlayTexture.packUv em OrganicCockroachRenderer.java
+        run: |
+          sed -i 's/OverlayTexture.packUv(0, entity.hurtTime > 0 || entity.deathTime > 0)/OverlayTexture.packUv(OverlayTexture.getU(0.0F), OverlayTexture.getV(entity.hurtTime > 0 || entity.deathTime > 0))/g' mod_build/src/main/java/com/baratas/client/OrganicCockroachRenderer.java
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
