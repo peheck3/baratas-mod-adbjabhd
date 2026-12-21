@@ -18,9 +18,10 @@ jobs:
       - name: Descompactar ZIP mantendo as pastas
         run: unzip -o baratas-mod-6.0.0-fabric-1.20.1.zip -d mod_build
 
-      - name: Corrigir BedrockBlock em CockroachEntity.java
+      - name: Corrigir referencias 1.20.1 (BedrockBlock e TrackedDataHandlerRegistry)
         run: |
           sed -i 's/!(st.getBlock() instanceof BedrockBlock)/st.getBlock() != Blocks.BEDROCK/g' mod_build/src/main/java/com/baratas/entity/CockroachEntity.java
+          sed -i 's/TrackedDataHandlerRegistry\.INT/TrackedDataHandlerRegistry.INTEGER/g' mod_build/src/main/java/com/baratas/entity/OothecaEntity.java
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
