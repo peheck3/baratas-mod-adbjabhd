@@ -1,4 +1,4 @@
-name: Build Baratas Mod 6.0 (Fabric 1.20.1)
+name: Build Baratas Mod 6.2 (Fabric 1.20.1)
 
 on:
   push:
@@ -16,12 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Descompactar ZIP mantendo as pastas
-        run: unzip -o baratas-mod-6.0.0-fabric-1.20.1.zip -d mod_build
-
-      - name: Corrigir referencias 1.20.1 (BedrockBlock e TrackedDataHandlerRegistry)
-        run: |
-          sed -i 's/!(st.getBlock() instanceof BedrockBlock)/st.getBlock() != Blocks.BEDROCK/g' mod_build/src/main/java/com/baratas/entity/CockroachEntity.java
-          sed -i 's/TrackedDataHandlerRegistry\.INT/TrackedDataHandlerRegistry.INTEGER/g' mod_build/src/main/java/com/baratas/entity/OothecaEntity.java
+        run: unzip -o baratas-mod-6.2.0-fabric-1.20.1.zip -d mod_build
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -43,4 +38,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           JAR_FILE=$(ls mod_build/build/libs/*.jar | grep -v sources | head -n 1)
-          gh release create latest "$JAR_FILE" --title "Baratas Mod 6.0.0" --notes "Download direto do JAR pronto para a pasta mods (Fabric 1.20.1)." || gh release upload latest "$JAR_FILE" --clobber
+          gh release create latest "$JAR_FILE" --title "Baratas Mod 6.2.0" --notes "Download direto do JAR pronto para a pasta mods (Fabric 1.20.1)." || gh release upload latest "$JAR_FILE" --clobber
