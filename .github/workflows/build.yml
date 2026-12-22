@@ -18,6 +18,9 @@ jobs:
       - name: Descompactar ZIP mantendo as pastas
         run: unzip -o baratas-mod-6.6.0-fabric-1.20.1.zip -d mod_build
 
+      - name: Corrigir escape regex em BaratasCommand.java
+        run: python3 -c 'p="mod_build/src/main/java/com/baratas/command/BaratasCommand.java"; s=open(p,encoding="utf-8").read().replace(r"\s+", r"\\s+"); open(p,"w",encoding="utf-8").write(s)'
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
