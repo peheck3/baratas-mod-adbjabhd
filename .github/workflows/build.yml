@@ -1,4 +1,4 @@
-name: Build Katsaridaphobia 6.11 (Fabric 1.20.1)
+name: Build Katsaridaphobia 6.12 (Fabric 1.20.1)
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Descompactar ZIP mantendo as pastas
-        run: unzip -o baratas-mod-6.11.0-fabric-1.20.1.zip -d mod_build
+        run: unzip -o baratas-mod-6.12.0-fabric-1.20.1.zip -d mod_build
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -38,4 +38,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           JAR_FILE=$(ls mod_build/build/libs/*.jar | grep -v sources | head -n 1)
-          gh release create latest "$JAR_FILE" --title "Katsaridaphobia 6.11.0" --notes "Download direto do JAR pronto para a pasta mods (Fabric 1.20.1)." || gh release upload latest "$JAR_FILE" --clobber
+          gh release create latest "$JAR_FILE" --title "Katsaridaphobia 6.12.0" --notes "Download direto do JAR pronto para a pasta mods (Fabric 1.20.1)." || gh release upload latest "$JAR_FILE" --clobber
