@@ -1,5 +1,5 @@
-name: Build Katsaridaphobia 6.15 (Fabric 1.20.1)
-
+name: Descompactar ZIP mantendo as pastas
+run: unzip -o baratas-mod-6.15.0-fabric-1.20.1-v2.zip -d mod_build
 on:
   push:
     branches: [ main, master ]
