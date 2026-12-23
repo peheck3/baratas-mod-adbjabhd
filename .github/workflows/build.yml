@@ -1,5 +1,5 @@
-name: Descompactar ZIP mantendo as pastas
-run: unzip -o baratas-mod-6.15.0-fabric-1.20.1-v2.zip -d mod_build
+name: Build Katsaridaphobia 6.15 (Fabric 1.20.1)
+
 on:
   push:
     branches: [ main, master ]
@@ -16,7 +16,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Descompactar ZIP mantendo as pastas
-        run: unzip -o baratas-mod-6.15.0-fabric-1.20.1.zip -d mod_build
+        run: |
+          ZIP_FILE=$(ls baratas-mod-6.15.0*.zip | head -n 1)
+          unzip -o "$ZIP_FILE" -d mod_build
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
