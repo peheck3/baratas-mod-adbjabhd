@@ -1,0 +1,84 @@
+name: 🐛 Bug Report
+description: Report a crash, glitch, or unexpected behavior in Katsaridaphobia
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **Katsaridaphobia**! Please fill out the details below so we can reproduce and fix the issue.
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Katsaridaphobia Version
+      description: Check the exact version in your mods folder or Modrinth/CurseForge.
+      placeholder: e.g., 1.0.2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: minecraft-version
+    attributes:
+      label: Minecraft Version
+      options:
+        - 1.21.1
+        - 1.21
+        - 1.20.4
+        - 1.20.1
+        - Other (specify below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mod-loader
+    attributes:
+      label: Mod Loader & Version
+      description: Include your Fabric Loader / Fabric API version.
+      options:
+        - Fabric
+        - Quilt
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Singleplayer
+        - Multiplayer (Dedicated Server)
+        - LAN World
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: A clear and concise description of what happened.
+      placeholder: The cockroaches freeze in mid-air when...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: How can we trigger this bug?
+      value: |
+        1. Spawn or find '...'
+        2. Interact with '...'
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash Report or latest.log
+      description: Paste a link (mclo.gs, Pastebin, GitHub Gist) to your crash report or `logs/latest.log`. **Do not paste huge walls of text directly if avoidable.**
+      placeholder: https://mclo.gs...
+    validations:
+      required: false
